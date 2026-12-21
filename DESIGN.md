@@ -2,19 +2,12 @@
 
 ## Source And Intent
 
-This design system adapts the Resend style documented by Refero:
+Use the spare, monospaced typography of https://opencode.ai/ with the original Resend palette documented by Refero:
 https://styles.refero.design/style/0d914ef0-fa84-4c60-a9aa-cef0b5eb6e5d
 
-The reference contributes its black canvas, graphite rules, restrained violet identifier, serif display type, compact controls, and exact spacing. The opening adds one cinematic New York apartment parallax inspired by the depth and pacing of Blume without copying its flowers, colors, or product composition. This site remains an editorial founder story. It must not become a developer-product landing page, a fake terminal, a dashboard, or an effects demo.
+The reference contributes its black canvas, graphite rules, restrained violet identifier, minimal typewriter typography, compact controls, and exact spacing. The opening adds one cinematic New York apartment parallax inspired by the depth and pacing of Blume without copying its flowers, colors, or product composition. This site remains an editorial founder story. It must not become a developer-product landing page, a fake terminal, a dashboard, or an effects demo.
 
-The page keeps six sections:
-
-1. Opening
-2. ResiDesk
-3. How I got here
-4. How I work
-5. Writing and talks
-6. Contact
+The homepage is a short introduction and a first-person essay. Use a graphite timeline to connect Cornell, BlackRock, Climb Credit and ResiDesk, with a violet marker for the present. Keep the archive links near the name. The separate /archive/ page lists writing, interviews and press in reverse chronological order within each group. Use the published titles.
 
 Do not add a section unless it introduces a genuinely new part of the story.
 
@@ -48,22 +41,19 @@ Color rules:
 
 ## Typography
 
-- Hero display: Georgia, Times New Roman, or the system serif stack. Use it only for the primary opening statement and the final invitation.
-- Headings and body: Geist, then the system sans-serif stack.
-- Labels, dates, numbers, and compact metadata: Geist Mono, then the system monospace stack.
-- Hero maximum: 96px on wide screens, 56px on mobile, line-height 0.98.
-- Section heading maximum: 56px on wide screens, 36px on mobile, line-height 1.08.
-- Body: 17px to 19px, line-height 1.55 to 1.7, with a reading measure near 62 characters.
+- Use one local face: Geist Mono, then the system monospace stack. Use a steady cursor beside the name, never a typing delay.
+- Name: 36px desktop, 24px mobile. Section headings: 18px to 20px. Use weight to separate headings from the essay.
+- Body: 15px to 16px, line-height 1.65 to 1.8. Navigation and captions use 12px to 14px.
 - Letter spacing is zero. Do not simulate sophistication with compressed tracking.
 - Use `text-wrap: balance` for headings and `text-wrap: pretty` for short prose.
 
 ## Layout And Rhythm
 
-- Maximum page width: 1200px.
+- Maximum reading width: 46rem. The skyline sits above the name.
 - Base spacing unit: 4px.
-- Major section gap: 96px desktop, 64px tablet, 48px mobile.
+- Major section gap: 32px.
 - Default internal gap: 16px. Dense metadata may use 8px. Large editorial groups may use 32px.
-- Section padding: 96px desktop, 64px tablet, 48px mobile.
+- Keep the index compact. Use inline links, a strip of selected interviews and large 16:9 video thumbnails in the archive.
 - Default contained-surface padding: 32px desktop, 20px mobile.
 - The reading spine stays near 62 characters. Portraits, media, and selected data rows may use the wider grid.
 - Keep the current asymmetric editorial layouts where they clarify the story.
@@ -73,7 +63,7 @@ Color rules:
 ## Borders, Radius, And Elevation
 
 - Use one-pixel graphite borders for section rules, controls, media frames, and true containers.
-- Controls use a 6px radius. Repeated media and compact surfaces use 12px to 16px. Large panels may use 24px only when their scale earns it.
+- Controls use a 6px radius. Media has square edges or a radius of at most 4px.
 - Do not use box shadows for elevation. Hierarchy comes from spacing, contrast, scale, and hairlines.
 - Never use offset borders, doubled outlines, clipped hover borders, thick frames, or nested card shells.
 - Images receive one quiet graphite frame and a black backing surface.
@@ -116,7 +106,7 @@ Color rules:
 
 ## Technical Guardrails
 
-- Six main sections.
+- One homepage essay and a linked archive.
 - At most 300 DOM nodes.
 - At most 12,000px page height at a 390px viewport.
 - Useful with JavaScript disabled.
@@ -129,10 +119,6 @@ Color rules:
 - Preserve compatibility with current evergreen browsers and readable fallback behavior in older browsers.
 
 ## Enforcement
-
-### Optional Fun Mode
-
-The user-authorized `/fun/` page is an isolated dual-screen handheld portfolio. It uses an image-generated pearl-white clamshell engraved with Arjun Kannan's name, a skyline wallpaper, main navigation on the upper screen, and a synchronized sitemap below. Material shadows and screen-specific colors are scoped to `public/fun/`; the regular site remains unchanged. The render is a bitmap with responsive live HTML screens and physical-control hit areas. Keyboard focus must survive chapter changes; Enter opens, Escape returns, Home resets, and arrows follow each screen's grid. Sound must wait for a running audio context and its test must measure an actual output signal. No console-brand names or logos appear on the site.
 
 `DESIGN.md` is the contract for frontend work. Any change to `public/*.html` or `public/*.css` must be checked against it.
 

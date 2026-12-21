@@ -2,7 +2,12 @@
 
 import fs from 'node:fs';
 
-const html = fs.readFileSync('public/index.html', 'utf8')
+const pages = ['public/index.html', 'public/archive/index.html']
+  .map(file => fs.readFileSync(file, 'utf8')).join(' ');
+if (/@gmail\.com/i.test(pages)) throw new Error('Personal Gmail address in public site.');
+const html = pages
+  // Preserve the published title, even though we avoid that phrase in site copy.
+  .replaceAll('As AI Models Converge, System Design Becomes the Differentiator', '')
   .replace(/<script[\s\S]*?<\/script>/gi, ' ')
   .replace(/<style[\s\S]*?<\/style>/gi, ' ')
   .replace(/<[^>]+>/g, ' ')

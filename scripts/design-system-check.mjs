@@ -55,11 +55,8 @@ try {
   failures.push('Could not inspect the staged frontend diff.');
 }
 
-// The optional console has its own material treatment, scoped in DESIGN.md.
-let funModeFile = false;
 const addedLines = stagedDiff.split('\n').flatMap((line) => {
-  if (line.startsWith('+++ b/')) funModeFile = line.startsWith('+++ b/public/fun/');
-  return !funModeFile && line.startsWith('+') && !line.startsWith('+++') ? [line.slice(1)] : [];
+  return line.startsWith('+') && !line.startsWith('+++') ? [line.slice(1)] : [];
 });
 
 const forbiddenAdditions = [
@@ -95,7 +92,8 @@ if (styles.includes('refero-resend-contract')) {
     'background: var(--canvas)',
     'border: 1px solid var(--hairline)',
     'box-shadow: none',
-    'font-family: Georgia, "Times New Roman", serif',
+    '--type: "Geist Mono", ui-monospace, monospace',
+    'font-family: var(--type)',
   ]) {
     if (!styles.includes(requirement)) {
       failures.push(`Production CSS is missing the adapted design rule: ${requirement}.`);

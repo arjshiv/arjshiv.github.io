@@ -30,13 +30,10 @@ if (supportsScrollTimeline) {
   await page.evaluate(() => scrollTo(0, 0));
 }
 
-const currentCount = await page.locator('.site-nav [aria-current="location"]').count();
-if (currentCount !== 1) failures.push(`Navigation has ${currentCount} current links, expected exactly one.`);
-
-await page.locator('.site-nav a[href="#story"]').click();
-await page.waitForTimeout(250);
-const currentHref = await page.locator('.site-nav [aria-current="location"]').getAttribute('href');
-if (currentHref !== '#story') failures.push(`Story navigation settled on ${currentHref || 'no section'}.`);
+const archive = new URL('/archive/', target).href;
+await page.locator('#story').click();
+await page.waitForURL(archive + '#story');
+await page.waitForLoadState('networkidle');
 
 const articleTitle = page.locator('.link-list > a').first().locator('strong');
 await articleTitle.scrollIntoViewIfNeeded();
@@ -56,7 +53,7 @@ const arrowTransform = await externalArrow.evaluate((node) => getComputedStyle(n
 if (arrowTransform === 'none') failures.push('External arrow does not give directional hover feedback.');
 
 const videoCount = await page.locator('[data-video-id]').count();
-if (videoCount !== 3) failures.push(`Talk archive has ${videoCount} videos, expected three.`);
+if (videoCount !== 6) failures.push(`Talk archive has ${videoCount} videos, expected six.`);
 const video = page.locator('[data-video-id]').first();
 await video.scrollIntoViewIfNeeded();
 await video.click();
@@ -67,7 +64,7 @@ if (iframeHost !== 'www.youtube-nocookie.com') failures.push(`Video iframe uses 
 
 const keyboardPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 await stubVideo(keyboardPage);
-await keyboardPage.goto(target, { waitUntil: 'networkidle' });
+await keyboardPage.goto(archive, { waitUntil: 'networkidle' });
 const keyboardStoryLink = keyboardPage.locator('.site-nav a[href="#story"]');
 await keyboardStoryLink.focus();
 await keyboardPage.keyboard.press('Enter');
@@ -112,7 +109,7 @@ await keyboardVideoShell.locator('.video-facade').waitFor({ state: 'detached' })
 
 const spacePage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 await stubVideo(spacePage);
-await spacePage.goto(target, { waitUntil: 'networkidle' });
+await spacePage.goto(archive, { waitUntil: 'networkidle' });
 const spaceVideo = spacePage.locator('[data-video-id]').first();
 await spaceVideo.scrollIntoViewIfNeeded();
 await spaceVideo.focus();
@@ -129,7 +126,7 @@ if (heldSpace.transitionDuration !== '0s') failures.push(`Held Space retains a $
 
 const reducedPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 await reducedPage.emulateMedia({ reducedMotion: 'reduce' });
-await reducedPage.goto(target, { waitUntil: 'networkidle' });
+await reducedPage.goto(archive, { waitUntil: 'networkidle' });
 const reducedLink = reducedPage.locator('.text-link[href*="substack.com"]').first();
 const reducedArrow = reducedLink.locator('.direction-arrow');
 await reducedLink.hover();
@@ -138,16 +135,15 @@ const reducedArrowTransform = await reducedArrow.evaluate((node) => getComputedS
 if (reducedArrowTransform !== 'none' && reducedArrowTransform !== 'matrix(1, 0, 0, 1, 0, 0)') {
   failures.push(`Reduced-motion arrow still moves: ${reducedArrowTransform}.`);
 }
+await reducedPage.goto(target, { waitUntil: 'networkidle' });
 await reducedPage.evaluate(() => scrollTo(0, 420));
 const reducedPlaneTransform = await reducedPage.locator('.hero-plane-front').evaluate((node) => getComputedStyle(node).transform);
 if (reducedPlaneTransform !== 'none') failures.push(`Reduced-motion parallax still moves: ${reducedPlaneTransform}.`);
 
 const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-await mobilePage.goto(target, { waitUntil: 'networkidle' });
-await mobilePage.locator('#contact').scrollIntoViewIfNeeded();
-await mobilePage.waitForFunction(() => (
-  document.querySelector('.site-nav [aria-current="location"]')?.getAttribute('href') === '#contact'
-), null, { timeout: 2000 });
+await mobilePage.goto(archive, { waitUntil: 'networkidle' });
+await mobilePage.locator('.site-nav a[href="#press"]').click();
+await mobilePage.waitForURL(archive + '#press');
 const mobileOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
 if (mobileOverflow) failures.push('Motion enhancements introduce mobile horizontal overflow.');
 
