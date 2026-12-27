@@ -19,7 +19,7 @@ Use the supplied Light River grain and curved sweep behind the opening and foote
 
 ## Typography
 
-Geist for the two-line uppercase name and prose, a book serif for roles, chapter titles and article links, Geist Mono for dates. Use stepped sizes, no tracking tricks. Keep body text at 16 to 18px.
+Geist Pixel Square for the wordmark, name and section headings, Geist for prose and navigation, a book serif for article links and Geist Mono for dates. Use stepped sizes, no tracking tricks. Keep body text at 16 to 18px.
 
 ## Layout And Rhythm
 
@@ -27,7 +27,7 @@ Use a centered 1120px spread and keep space clear at the right for the timeline.
 
 ## Motion
 
-Dots scatter near the pointer and disperse between chapters. Never gate text on animation. Use native scrolling, working hash links and a persistent pause setting. Stop all animation for reduced motion. Use explicit transitions. Do not draw particles when offscreen or hidden.
+On a fresh visit the pixel mark moves into the header as the portrait forms. Skip the entrance on deep links and history navigation. Any interaction ends it immediately. Dots scatter near the pointer and disperse between chapters. Use native scrolling and a persistent pause setting. Stop all animation for reduced motion. Use explicit transitions. Do not draw particles when offscreen or hidden.
 
 ## Enforcement
 

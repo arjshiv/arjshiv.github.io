@@ -158,6 +158,18 @@ await move(reducedPage,420);
 if (still !== await stamp(reducedPage)) failures.push('Reduced motion still scatters the portrait.');
 
 const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await mobilePage.goto(target, { waitUntil: 'domcontentloaded' });
+const mark = mobilePage.locator('.wordmark b');
+const docking = await mark.evaluate(node => node.getAnimations().some(a => a.animationName === 'dock'));
+if (!docking) failures.push('The initial visit did not animate the mark.');
+await mobilePage.locator('.menu').click();
+if (await mobilePage.locator('.enter').count() || !await mobilePage.locator('#story').isVisible()) {
+  failures.push('The intro blocked the menu or kept running after interaction.');
+}
+await mobilePage.locator('.site-nav-links a').first().click();
+await mobilePage.waitForURL('**/#background');
+await mobilePage.reload({ waitUntil: 'domcontentloaded' });
+if (await mobilePage.locator('.enter').count()) failures.push('Deep links should skip the intro.');
 await mobilePage.goto(archive, { waitUntil: 'networkidle' });
 await mobilePage.locator('.menu').click();
 await mobilePage.locator('.site-nav a[href="#press"]').click();

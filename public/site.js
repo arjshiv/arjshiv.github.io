@@ -7,11 +7,25 @@ const setMenu = open => {
   menu.setAttribute('aria-expanded', String(open));
   menu.textContent = open ? 'Close' : 'Menu';
 };
-menu.hidden = !mobile.matches;
-mobile.addEventListener('change', () => {
-  menu.hidden = !mobile.matches;
-  setMenu(false);
-});
+const header = menu.closest('header');
+const view = window.visualViewport;
+function fitHeader() {
+  // When zoomed the fixed layout viewport can extend past the visible screen.
+  const width = Math.floor(view?.width ?? root.clientWidth);
+  const compact = width <= 760;
+  header.style.setProperty('--visible-width', width + 'px');
+  header.style.setProperty('--visible-height', (view?.height ?? innerHeight) + 'px');
+  header.style.setProperty('--pan', (view?.offsetLeft ?? 0) + 'px');
+  if (menu.hidden === compact) {
+    menu.hidden = !compact;
+    header.classList.toggle('compact', compact);
+    setMenu(false);
+  }
+}
+fitHeader();
+window.addEventListener('resize', fitHeader);
+view?.addEventListener('resize', fitHeader);
+view?.addEventListener('scroll', fitHeader);
 document.addEventListener('click', event => setMenu(menu.contains(event.target) && menu.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('keydown', event => {
   root.dataset.inputModality = 'keyboard';
@@ -86,6 +100,11 @@ function journey() {
   let paused = false;
   try { paused = localStorage.getItem('pausePrint') === 'true'; } catch {}
   const still = () => paused || reduce.matches;
+  let entering = false;
+  const finishIntro = () => {
+    entering = false;
+    root.classList.remove('enter');
+  };
   const portraits = [];
   const archive = document.querySelector('.interview-strip');
   const years = document.querySelector('.years');
@@ -104,7 +123,7 @@ function journey() {
     pause.setAttribute('aria-label', pause.title);
     root.classList.toggle('paused', still());
     if (still()) {
-      root.classList.remove('enter');
+      finishIntro();
       if (frame) cancelAnimationFrame(frame);
       dirty = true;
       render(performance.now());
@@ -118,21 +137,19 @@ function journey() {
   reduce.addEventListener('change', syncMotion);
   syncMotion();
 
-  if (!still() && !location.hash) {
-    const title = document.querySelector('h1');
-    title.setAttribute('aria-label', title.textContent);
-    let n = 0;
-    for (const text of [title.firstChild, title.querySelector('span').firstChild]) {
-      text.replaceWith(...[...text.data].map(letter => {
-        if (letter === ' ') return letter;
-        const el = document.createElement('i');
-        el.style.setProperty('--n', n++);
-        el.textContent = letter;
-        return el;
-      }));
-    }
+  if (!still() && !location.hash && !scrollY && !document.hidden &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    // Start the actual navbar mark at the center. Its layout stays put throughout.
+    const logo = document.querySelector('.wordmark b');
+    const rect = logo.getBoundingClientRect();
+    logo.style.setProperty('--dx', (root.clientWidth / 2 - rect.left - rect.width / 2) + 'px');
+    logo.style.setProperty('--dy', (innerHeight * .43 - rect.top - rect.height / 2) + 'px');
+    entering = true;
     root.classList.add('enter');
-    setTimeout(() => root.classList.remove('enter'), 1000);
+    for (const type of ['keydown', 'pointerdown', 'scroll', 'resize', 'pagehide']) {
+      window.addEventListener(type, finishIntro, { once: true, passive: true });
+    }
+    setTimeout(finishIntro, 1100);
   }
 
   function position() {
@@ -247,7 +264,7 @@ function journey() {
       if (face && scrollY >= portrait.closest('.hero').offsetHeight) continue;
       if (still() && art.frozen) continue;
       art.frozen = still();
-      const intro = face ? Math.max(0,1-(now-start)/870) : 0;
+      const intro = face && entering ? Math.max(0,1-(now-start-180)/820) : 0;
       const exit = face ? scrollY/(innerHeight*.96) : Math.max(0,1-rect.bottom/(innerHeight*.6),(rect.top-innerHeight*.48)/(innerHeight*.5));
       const scatter = still() ? 0 : Math.pow(Math.min(1,Math.max(intro,exit)),2);
       const px = pointer && (pointer.x-rect.left)*w/rect.width;

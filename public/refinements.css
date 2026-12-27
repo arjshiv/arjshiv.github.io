@@ -1,5 +1,5 @@
 .archive { padding-block: 76px 48px; }
-.archive h1 { font: 68px/1.06 var(--serif); }
+.archive h1 { font: 68px/1.06 var(--display); }
 .archive h2 { font-size: 40px; margin: 68px 0 24px; }
 .archive section { scroll-margin-top: 24px; }
 .archive:has(:target) .section:target h2 { text-decoration: underline var(--marker); text-underline-offset: 7px; }

@@ -22,7 +22,7 @@
     "check:design": "node scripts/design-system-check.mjs",
     "check:performance": "node scripts/performance-check.mjs",
     "check:copy": "node scripts/copy-tone-check.mjs",
-    "check:layout": "node scripts/layout-check.mjs",
+    "check:layout": "node scripts/layout-check.mjs && node scripts/navigation-check.mjs",
     "check:motion": "node scripts/animation-check.mjs",
     "check:all": "bun run check:design && bun run check:copy && bun run check:layout && bun run check:contrast && bun run check:motion && bun run check:performance && bun run check:ai-tools",
     "hooks:install": "git config core.hooksPath .githooks",
