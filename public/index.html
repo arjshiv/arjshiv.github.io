@@ -6,17 +6,15 @@
     <title>Arjun Kannan | Co-founder of ResiDesk</title>
     <meta name="description" content="Arjun Kannan co-founded ResiDesk, where he builds AI to help landlords stay in touch with residents as they grow. He writes about bringing AI to Main Street.">
     <meta name="author" content="Arjun Kannan">
-    <meta name="theme-color" content="#000000">
-    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#193924">
+    <meta name="color-scheme" content="light">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://arjunkannan.com/">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2212%22 fill=%22%23000000%22/><rect x=%223%22 y=%223%22 width=%2294%22 height=%2294%22 rx=%229%22 fill=%22none%22 stroke=%22%23baa7ff%22 stroke-width=%226%22/><text x=%2250%22 y=%2265%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-size=%2248%22 font-weight=%22700%22 fill=%22white%22>AK</text></svg>">
+    <link rel="icon" href="/mark.svg">
+    <link rel="preload" href="/assets/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/styles.css?v=river">
+    <script src="/site.js" defer></script>
     <link rel="manifest" href="site.webmanifest">
-    <link rel="preload" href="assets/fonts/geist-mono-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="assets/parallax/city-base.avif" as="image" type="image/avif" fetchpriority="high">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="refinements.css?v=mono2">
-    <link rel="stylesheet" href="parallax.css?v=mono1">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://arjunkannan.com/">
@@ -122,85 +120,129 @@
     }
     </script>
 </head>
-<body>
+<body id="top" class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <main id="main" class="profile">
-        <nav class="profile-links" id="links" aria-label="Archive">
-            <a href="/archive/#story" id="story">Writing</a>
-            <a href="/archive/#notes" id="notes">Interviews</a>
-            <a href="/archive/#press" id="press">Press</a>
-            <a href="#contact">Contact</a>
+    <header class="site-header">
+        <nav class="site-nav wrap" id="links" aria-label="Main">
+            <a class="wordmark" href="/"><b aria-hidden="true">a.</b> Arjun Kannan</a>
+            <button type="button" class="menu" aria-expanded="false" aria-controls="pages" hidden>Menu</button>
+            <div class="site-nav-links" id="pages">
+                <a href="/#background">Journey</a>
+                <a href="/archive/#story" id="story">Writing</a>
+                <a href="/archive/#notes" id="notes">Interviews</a>
+                <a href="/archive/#press" id="press">Press</a>
+                <a href="#contact" class="contact-link">Contact</a>
+            </div>
         </nav>
-        <section class="hero wide" id="top" aria-labelledby="hero-title">
-            <div class="hero-scene" aria-hidden="true">
-                <picture class="hero-plane hero-plane-base">
-                    <source srcset="assets/parallax/city-base.avif" type="image/avif">
-                    <img src="assets/parallax/city-base.webp" alt="" width="2000" height="1125" fetchpriority="high" decoding="async">
-                </picture>
-                <picture class="hero-plane hero-plane-mid">
-                    <source srcset="assets/parallax/city-mid.avif" type="image/avif">
-                    <img src="assets/parallax/city-mid.webp" alt="" width="2000" height="1125" decoding="async">
-                </picture>
-                <picture class="hero-plane hero-plane-front">
-                    <source srcset="assets/parallax/city-foreground.avif" type="image/avif">
-                    <img src="assets/parallax/city-foreground.webp" alt="" width="2000" height="1125" decoding="async">
-                </picture>
-            </div>
-            <div class="hero-copy">
-                <h1 id="hero-title">Arjun Kannan</h1>
-                <p class="hero-lede" id="work">I co-founded <a href="https://hello.theresidesk.com/">ResiDesk</a>. We use AI to help landlords find out what their residents need. I spend most of my time on product and data, plus all the fun stuff that comes with running a startup.</p>
-                <p>I want to bring AI to Main Street so a family business can do what used to take a whole team of analysts at a billion-dollar company.</p>
-                <p>Small businesses have an advantage, too. If you own one building, you probably know your residents like the back of your hand. What if you could own a thousand and still know them that well?</p>
-            </div>
-            <figure class="portrait">
-                <div class="portrait-frame">
-                    <picture>
-                        <source srcset="assets/landscape-1.avif" type="image/avif">
-                        <img src="assets/landscape-1.webp" alt="Arjun Kannan" width="1400" height="788" fetchpriority="high" decoding="async">
-                    </picture>
+    </header>
+    <main id="main">
+        <section class="hero dark" aria-labelledby="hero-title">
+            <div class="wrap spread">
+                <div class="hero-copy">
+                    <h1 id="hero-title">Arjun <span>Kannan</span></h1>
+                    <h2 id="work">Co-founder of <a href="https://hello.theresidesk.com/">ResiDesk</a></h2>
+                    <p>I want to bring AI to Main Street so a family business can do what used to take a whole team of analysts at a billion-dollar company.</p>
+                    <div class="actions">
+                        <a class="email" href="mailto:me@arjunkannan.com">Email me <span aria-hidden="true">&#8599;</span></a>
+                        <a href="#background">My story <span aria-hidden="true">&#8595;</span></a>
+                    </div>
+                    <div class="local">San Francisco, CA <time></time>
+                        <button type="button" class="motion" aria-label="Pause animation" title="Pause animation" hidden></button>
+                    </div>
                 </div>
-            </figure>
-        </section>
-        <article class="prose" id="background" aria-label="How I got here">
-            <ol class="career" role="list">
-                <li>
-                    <h2>Cornell</h2>
-                    <p>Both my parents have PhDs. I went to Cornell to study applied physics and figured I'd get one too.</p>
-                    <p>Every day we had to check the lab for stray magnetic fields that could throw off our electron microscope. It occurred to me that my iPhone already measured magnetic fields. That's how the compass worked.</p>
-                    <p>I learned enough code to write an app that cut the time we spent on that check roughly in half. I remember thinking, wait, I can do this for a living? So I started applying for software jobs.</p>
-                </li>
-                <li>
-                    <h2>BlackRock</h2>
-                    <p>I was terrible at interviews. When someone gave me a coding problem, I'd ask when they'd last had to solve it. <a href="https://www.youtube.com/watch?v=LIsSQ_8ZZIw">At BlackRock</a> they'd tell me, and we'd work through it together.</p>
-                    <p>They turned me down. I wrote to tell them how much I'd enjoyed the interview anyway. Six months later I was still looking, so I wrote again. They hired me in Wilmington, Delaware.</p>
-                    <p>After a few of us won three hackathons there, I joined the team that built the first version of Aladdin Wealth Enterprise. We gave individual financial advisors the same risk models BlackRock used to manage billions of dollars.</p>
-                    <p>Say my grandmother wants to put all her savings into a house. Her advisor could show her what a drop in home prices would mean for her retirement. Then they could see what would happen if she put some of that money in stocks instead.</p>
-                </li>
-                <li>
-                    <h2>Climb Credit</h2>
-                    <p>At <a href="https://techcrunch.com/2016/04/13/climb-credit-looks-to-transform-student-lending-with-a-new-business-model-based-on-graduate-success/">Climb Credit</a> we lent people money to learn a trade.</p>
-                    <p>Say you're borrowing money to go back to school so you can earn more. Your credit report tells me how you paid your bills on your old salary. What we both want to know is how much you'll make when you graduate.</p>
-                    <p>So we looked at how many people in the last class finished the course, how many found jobs and what those jobs paid.</p>
-                    <p>I ran product, engineering and data at Climb. While I was there, we went from lending about $1 million a year to $300 million.</p>
-                </li>
-                <li id="residesk-loop">
-                    <h2>ResiDesk</h2>
-                    <p>My co-founders and I were all renting in New York. I spent more on rent than on anything else and got better service at the bodega than I did from my landlord.</p>
-                    <p>The guy at the bodega talked to his customers every day. The owner of my building paid someone else to do that. If I asked the property manager for a better lock on my door, did the owner ever hear about it?</p>
-                    <p>We <a href="https://www.youtube.com/watch?v=C2aUblIKQoM">started ResiDesk</a> by texting renters to ask what they wanted fixed. Then we told the owners.</p>
-                    <p id="principles">People texted us questions, too. We'd call the property manager for an answer. A month later, someone else would ask the same question and we'd make the same call.</p>
-                    <p>So we <a href="https://www.youtube.com/watch?v=w3Ew2tTDGwo">built a search engine</a>. It uses AI to find the answer in an old text or even a photo of a notice taped to the wall.</p>
-                    <p id="operating-system">One owner was thinking of <a href="https://www.youtube.com/watch?v=4YZgOR7niKo">putting in a coworking space</a> because the buildings nearby had one.</p>
-                    <p>We asked how often they worked from home and what would make it easier. About half didn't work from home. The rest didn't particularly want to sit next to their neighbors.</p>
-                    <p>The owner spent a fraction of the money on faster internet instead.</p>
-                </li>
-            </ol>
-            <div class="outlook">
-                <p>If my landlord's about to spend a bunch of money on the building I live in, I'd love for them to ask me first.</p>
+                <figure class="portrait">
+                    <img src="/assets/landscape-1.avif" alt="Arjun Kannan" width="1400" height="788" fetchpriority="high">
+                    <canvas width="760" height="820" aria-hidden="true"></canvas>
+                </figure>
             </div>
+        </section>
+        <nav class="ruler" aria-label="Career timeline" hidden>
+            <div class="track">
+                <a href="#residesk-loop">ResiDesk</a>
+                <a href="#climb">Climb Credit</a>
+                <a href="#blackrock">BlackRock</a>
+                <a href="#cornell">Cornell</a>
+            </div>
+            <span class="pin" aria-hidden="true">Now</span>
+        </nav>
+        <article id="background" aria-label="My story">
+            <section class="chapter" id="residesk-loop" data-start="2020-06">
+                <div class="spread wrap">
+                    <div class="copy">
+                        <span class="date">2020 to now</span>
+                        <h2>ResiDesk</h2>
+                        <h3>Co-founder</h3>
+                        <p>If you own one apartment building, you probably know your residents by name. What if you could own a thousand and still know them that well?</p>
+                        <p>At ResiDesk we use AI to help landlords find out what their residents need. I spend most of my time on product and data, plus all the fun stuff that comes with running a startup.</p>
+                        <p>My co-founders and I were all renting in New York. I spent more on rent than on anything else and got better service at the bodega than I did from my landlord.</p>
+                        <p>The guy at the bodega talked to his customers every day. The owner of my building paid someone else to do that. If I asked the property manager for a better lock on my door, did the owner ever hear about it?</p>
+                        <p>We <a href="https://www.youtube.com/watch?v=C2aUblIKQoM">started ResiDesk</a> by texting renters to ask what they wanted fixed. Then we told the owners.</p>
+                        <p id="principles">People texted us questions, too. We'd call the property manager for an answer. A month later, someone else would ask the same question and we'd make the same call.</p>
+                        <p>So we <a href="https://www.youtube.com/watch?v=w3Ew2tTDGwo">built a search engine</a>. It uses AI to find the answer in an old text or even a photo of a notice taped to the wall.</p>
+                        <p id="operating-system">One owner was thinking of <a href="https://www.youtube.com/watch?v=4YZgOR7niKo">putting in a coworking space</a> because the buildings nearby had one.</p>
+                        <p>We asked how often they worked from home and what would make it easier. About half didn't work from home. The rest didn't particularly want to sit next to their neighbors.</p>
+                        <p>The owner spent a fraction of the money on faster internet instead.</p>
+                        <p>If my landlord's about to spend a bunch of money on the building I live in, I'd love for them to ask me first.</p>
+                    </div>
+                    <canvas class="print" width="640" height="640" data-print="0" aria-hidden="true"></canvas>
+                </div>
+            </section>
+            <section class="chapter dark" id="climb" data-start="2016-06">
+                <div class="spread wrap">
+                    <div class="copy">
+                        <span class="date">2016 to 2020</span>
+                        <h2>Climb Credit</h2>
+                        <h3>Product, engineering and data</h3>
+                        <p>At <a href="https://techcrunch.com/2016/04/13/climb-credit-looks-to-transform-student-lending-with-a-new-business-model-based-on-graduate-success/">Climb Credit</a> we lent people money to learn a trade.</p>
+                        <p>Say you're borrowing money to go back to school so you can earn more. Your credit report tells me how you paid your bills on your old salary. What we both want to know is how much you'll make when you graduate.</p>
+                        <p>So we looked at how many people in the last class finished the course, how many found jobs and what those jobs paid.</p>
+                        <p>I ran product, engineering and data at Climb. While I was there, we went from lending about $1 million a year to $300 million.</p>
+                    </div>
+                    <canvas class="print" width="640" height="640" data-print="1" aria-hidden="true"></canvas>
+                </div>
+            </section>
+            <section class="chapter" id="blackrock" data-start="2013-04">
+                <div class="spread wrap">
+                    <div class="copy">
+                        <span class="date">2013 to 2016</span>
+                        <h2>BlackRock</h2>
+                        <h3>Aladdin Wealth Enterprise</h3>
+                        <p>I was terrible at interviews. When someone gave me a coding problem, I'd ask when they'd last had to solve it. <a href="https://www.youtube.com/watch?v=LIsSQ_8ZZIw">At BlackRock</a> they'd tell me, and we'd work through it together.</p>
+                        <p>They turned me down. I wrote to tell them how much I'd enjoyed the interview anyway. Six months later I was still looking, so I wrote again. They hired me in Wilmington, Delaware.</p>
+                        <p>After a few of us won three hackathons there, I joined the team that built the first version of Aladdin Wealth Enterprise. We gave individual financial advisors the same risk models BlackRock used to manage billions of dollars.</p>
+                        <p>Say my grandmother wants to put all her savings into a house. Her advisor could show her what a drop in home prices would mean for her retirement. Then they could see what would happen if she put some of that money in stocks instead.</p>
+                    </div>
+                    <canvas class="print" width="640" height="640" data-print="2" aria-hidden="true"></canvas>
+                </div>
+            </section>
+            <section class="chapter dark" id="cornell" data-start="2011-08">
+                <div class="spread wrap">
+                    <div class="copy">
+                        <span class="date">2011 to 2013</span>
+                        <h2>Cornell</h2>
+                        <h3>Applied physics</h3>
+                        <p>Both my parents have PhDs. I went to Cornell to study applied physics and figured I'd get one too.</p>
+                        <p>Every day we had to check the lab for stray magnetic fields that could throw off our electron microscope. It occurred to me that my iPhone already measured magnetic fields. That's how the compass worked.</p>
+                        <p>I learned enough code to write an app that cut the time we spent on that check roughly in half. I remember thinking, wait, I can do this for a living? So I started applying for software jobs.</p>
+                    </div>
+                    <canvas class="print" width="640" height="640" data-print="3" aria-hidden="true"></canvas>
+                </div>
+            </section>
         </article>
-        <section class="interview-strip" aria-labelledby="featured-interviews">
+        <section class="years dark" aria-labelledby="years-title" hidden>
+            <div class="wrap">
+                <h2 id="years-title">Year by year</h2>
+                <div class="calendar" aria-label="Months by role, starting in August 2011"></div>
+                <div class="key">
+                    <a href="#cornell">Cornell</a>
+                    <a href="#blackrock">BlackRock</a>
+                    <a href="#climb">Climb Credit</a>
+                    <a href="#residesk-loop">ResiDesk</a>
+                </div>
+            </div>
+        </section>
+        <section class="interview-strip wrap" aria-labelledby="featured-interviews">
             <div class="strip-label">
                 <h2 id="featured-interviews">Interviews</h2>
                 <a href="/archive/#notes">All interviews <span aria-hidden="true">&#8594;</span></a>
@@ -218,20 +260,28 @@
                 <span>Wellfound <span aria-hidden="true">&#8599;</span></span>
             </a>
         </section>
-        <section class="prose elsewhere" aria-labelledby="elsewhere-title">
+        <section class="elsewhere wrap" aria-labelledby="elsewhere-title">
             <h2 id="elsewhere-title">Writing and judging</h2>
             <p>Dom Beveridge and I <a href="https://www.dojonetworks.com/blog/what-multifamily-residents-think-about-wi-fi">studied what renters in 11,614 apartments told us about their Wi-Fi</a>. Of the people who reported outages, 58% didn't renew their leases, compared with 44% overall. We couldn't tell whether the outages made them leave.</p>
             <p id="judging">I've judged On Deck's Global Build Weekend and the <a href="https://rice-datathon-2023.devpost.com/">Rice Datathon</a>.</p>
-            <nav class="profile-links" aria-label="Archive and press">
-                <a href="/archive/">All writing, interviews and press</a>
-            </nav>
         </section>
+        <nav class="directory wrap" aria-label="Explore the archive">
+            <a href="/archive/#story"><span>Writing</span> Essays and research</a>
+            <a href="/archive/#notes"><span>Interviews</span> Six conversations on video</a>
+            <a href="/archive/#press"><span>Press</span> Profiles and coverage</a>
+        </nav>
         <span id="site-contact"></span><span id="faq"></span>
-        <footer class="profile-links" id="contact">
-            <a href="mailto:me@arjunkannan.com">me@arjunkannan.com</a>
-            <a href="https://www.linkedin.com/in/arjun-kannan/">LinkedIn</a>
-            <a href="https://x.com/arj_shiv">X</a>
-        </footer>
     </main>
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <a class="address" href="mailto:me@arjunkannan.com">me@arjunkannan.com &#8599;</a>
+            <div class="social"><span>&copy; 2026 Arjun Kannan</span>
+                <a href="https://www.linkedin.com/in/arjun-kannan/">LinkedIn</a>
+                <a href="https://x.com/arj_shiv">X</a>
+                <a href="https://github.com/arjshiv">GitHub</a>
+                <a href="#top">Top &#8593;</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

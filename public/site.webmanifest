@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "minimal-ui",
-  "background_color": "#d7f7f2",
-  "theme_color": "#075884",
+  "background_color": "#f9faf4",
+  "theme_color": "#193924",
   "icons": [
     {
       "src": "/assets/landscape-1.webp",

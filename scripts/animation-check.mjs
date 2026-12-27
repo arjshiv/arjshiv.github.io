@@ -20,15 +20,31 @@ await stubVideo(page);
 await page.goto(target, { waitUntil: 'networkidle' });
 await page.waitForTimeout(250);
 
-const supportsScrollTimeline = await page.evaluate(() => CSS.supports('animation-timeline: scroll()'));
-if (supportsScrollTimeline) {
-  const before = await page.locator('.hero-plane-front').evaluate((node) => getComputedStyle(node).transform);
-  await page.evaluate(() => scrollTo(0, 420));
-  await page.waitForTimeout(100);
-  const after = await page.locator('.hero-plane-front').evaluate((node) => getComputedStyle(node).transform);
-  if (before === after) failures.push('Foreground parallax layer does not move with scroll.');
-  await page.evaluate(() => scrollTo(0, 0));
-}
+const stamp = page => page.locator('.portrait canvas').evaluate(canvas => {
+  const pixels = canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+  let hash = 0;
+  for (let i=3; i<pixels.length; i+=4) hash = Math.imul(hash ^ pixels[i], 16777619);
+  return hash;
+});
+const move = async (page, top) => {
+  await page.evaluate(y => scrollTo({top:y,behavior:'instant'}),top);
+  await page.waitForTimeout(200);
+};
+await page.locator('.portrait.ready').waitFor();
+const before = await stamp(page);
+await move(page,420);
+if (before === await stamp(page)) failures.push('Portrait does not disperse.');
+await move(page,0);
+await page.locator('.motion').click();
+if (await page.locator('.motion').getAttribute('aria-label') !== 'Play animation') failures.push('Pause failed.');
+const paused = await stamp(page);
+await move(page,420);
+if (paused !== await stamp(page)) failures.push('Portrait changed while paused.');
+await page.locator('.track a').first().click();
+await page.waitForURL('**/#residesk-loop');
+await page.locator('.track a[aria-current]').waitFor();
+if (await page.locator('.track a[aria-current]').innerText() !== 'ResiDesk') failures.push('Wrong timeline marker.');
+await move(page,0);
 
 const archive = new URL('/archive/', target).href;
 await page.locator('#story').click();
@@ -136,12 +152,14 @@ if (reducedArrowTransform !== 'none' && reducedArrowTransform !== 'matrix(1, 0, 
   failures.push(`Reduced-motion arrow still moves: ${reducedArrowTransform}.`);
 }
 await reducedPage.goto(target, { waitUntil: 'networkidle' });
-await reducedPage.evaluate(() => scrollTo(0, 420));
-const reducedPlaneTransform = await reducedPage.locator('.hero-plane-front').evaluate((node) => getComputedStyle(node).transform);
-if (reducedPlaneTransform !== 'none') failures.push(`Reduced-motion parallax still moves: ${reducedPlaneTransform}.`);
+await reducedPage.locator('.portrait.ready').waitFor();
+const still = await stamp(reducedPage);
+await move(reducedPage,420);
+if (still !== await stamp(reducedPage)) failures.push('Reduced motion still scatters the portrait.');
 
 const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
 await mobilePage.goto(archive, { waitUntil: 'networkidle' });
+await mobilePage.locator('.menu').click();
 await mobilePage.locator('.site-nav a[href="#press"]').click();
 await mobilePage.waitForURL(archive + '#press');
 const mobileOverflow = await mobilePage.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);

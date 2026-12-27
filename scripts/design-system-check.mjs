@@ -7,24 +7,13 @@ const design = readFileSync('DESIGN.md', 'utf8');
 const styles = [
   readFileSync('public/styles.css', 'utf8'),
   readFileSync('public/refinements.css', 'utf8'),
-  readFileSync('public/parallax.css', 'utf8'),
 ].join('\n');
 const html = readFileSync('public/index.html', 'utf8');
 const failures = [];
 
 const contractTokens = new Map([
-  ['--canvas', '#000000'],
-  ['--surface', '#0b0e11'],
-  ['--surface-raised', '#111417'],
-  ['--hairline', '#292d30'],
-  ['--hairline-strong', '#464a4d'],
-  ['--heading', '#ffffff'],
-  ['--text', '#f0f0f0'],
-  ['--muted', '#a1a4a5'],
-  ['--quiet', '#7d8186'],
-  ['--accent', '#baa7ff'],
-  ['--accent-strong', '#d1c7ff'],
-  ['--focus', '#3b9eff'],
+  ['--paper', '#f9faf4'], ['--ink', '#193924'], ['--moss', '#5f8647'],
+  ['--marker', '#9ac44b'], ['--blue', '#5fa1cf'], ['--ice', '#e5f1f9'],
 ]);
 
 for (const heading of [
@@ -61,7 +50,6 @@ const addedLines = stagedDiff.split('\n').flatMap((line) => {
 
 const forbiddenAdditions = [
   [/transition\s*:\s*all\b/i, 'Use explicit transition properties instead of transition: all.'],
-  [/(?:linear|radial|conic)-gradient\s*\(/i, 'The design contract does not use gradients.'],
   [/box-shadow\s*:(?!\s*none)/i, 'The design contract does not use shadows for elevation.'],
   [/backdrop-filter\s*:/i, 'The design contract does not use glass effects.'],
   [/letter-spacing\s*:\s*-\d/i, 'The design contract uses zero letter spacing.'],
@@ -69,36 +57,19 @@ const forbiddenAdditions = [
 
 for (const line of addedLines) {
   for (const [pattern, message] of forbiddenAdditions) {
-    if (line.includes('parallax-fade-allow') && message.includes('gradients')) continue;
     if (pattern.test(line)) failures.push(`${message} Added line: ${line.trim()}`);
   }
 }
 
-if (styles.includes('refero-resend-contract')) {
-  for (const [token, value] of contractTokens) {
-    const declaration = new RegExp(`${token.replace('--', '\\-\\-')}\\s*:\\s*${value}`, 'i');
-    if (!declaration.test(styles)) failures.push(`Production CSS is missing ${token}: ${value}.`);
-  }
+for (const [name, value] of contractTokens) {
+  if (!styles.includes(name + ': ' + value + ';')) failures.push('Check CSS token ' + name);
+}
 
-  if (!/color-scheme\s*:\s*dark/i.test(styles)) {
-    failures.push('Production CSS must declare color-scheme: dark.');
-  }
-
-  if (!html.includes('<meta name="theme-color" content="#000000"')) {
-    failures.push('The page theme-color must match the black canvas.');
-  }
-
-  for (const requirement of [
-    'background: var(--canvas)',
-    'border: 1px solid var(--hairline)',
-    'box-shadow: none',
-    '--type: "Geist Mono", ui-monospace, monospace',
-    'font-family: var(--type)',
-  ]) {
-    if (!styles.includes(requirement)) {
-      failures.push(`Production CSS is missing the adapted design rule: ${requirement}.`);
-    }
-  }
+if (!styles.includes('color-scheme: light') || !html.includes('<meta name="theme-color" content="#193924"')) {
+  failures.push('The page theme must match the green opening.');
+}
+for (const token of ['var(--paper)', 'var(--ink)', 'var(--marker)', 'prefers-reduced-motion']) {
+  if (!styles.includes(token)) failures.push('Missing design rule: ' + token);
 }
 
 if (failures.length > 0) {
