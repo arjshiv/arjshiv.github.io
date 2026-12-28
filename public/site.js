@@ -106,7 +106,7 @@ function journey() {
     root.classList.remove('enter');
   };
   const portraits = [];
-  const archive = document.querySelector('.interview-strip');
+  const workshops = document.querySelector('.workshops');
   const years = document.querySelector('.years');
   let frame = 0;
   let last = -100;
@@ -157,7 +157,7 @@ function journey() {
     const rects = chapters.map(section => section.getBoundingClientRect());
     const index = rects.findIndex(r => r.bottom > mid);
     const paperAt = y => rects.some((r,i) => r.top <= y && r.bottom > y && !(i%2)) ||
-      archive.getBoundingClientRect().top < y;
+      workshops.getBoundingClientRect().top < y;
     document.body.classList.toggle('scrolled', scrollY > 8);
     document.body.classList.toggle('light', paperAt(45));
     ruler.classList.toggle('on-paper', paperAt(mid));
