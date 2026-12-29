@@ -40,10 +40,15 @@ if (await page.locator('.motion').getAttribute('aria-label') !== 'Play animation
 const paused = await stamp(page);
 await move(page,420);
 if (paused !== await stamp(page)) failures.push('Portrait changed while paused.');
-await page.locator('.track a').first().click();
-await page.waitForURL('**/#residesk-loop');
-await page.locator('.track a[aria-current]').waitFor();
-if (await page.locator('.track a[aria-current]').innerText() !== 'ResiDesk') failures.push('Wrong timeline marker.');
+for (const [i, id] of ['cornell', 'blackrock', 'climb', 'residesk-loop'].entries()) {
+  const link = page.locator('.track a').nth(i);
+  await link.click();
+  await page.waitForURL('**/#' + id);
+  await page.locator('.track a[aria-current][href="#' + id + '"]').waitFor();
+  await page.waitForFunction(id => Math.abs(document.getElementById(id).getBoundingClientRect().top) < 2, id);
+  const chapter = page.locator('#' + id);
+  if (await link.innerText() !== await chapter.locator('h2').innerText()) failures.push('Wrong timeline marker for ' + id);
+}
 await move(page,0);
 
 const archive = new URL('/archive/', target).href;

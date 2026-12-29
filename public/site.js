@@ -53,11 +53,12 @@ function journey() {
   const photo = portrait.querySelector('img');
   const today = new Date();
   const year = today.getFullYear();
-  const dates = [year + (today.getMonth()+1)/12, ...chapters.map(section => {
+  const dates = chapters.map(section => {
     const [y,m] = section.dataset.start.split('-').map(Number);
     return y + (m-1)/12;
-  })];
-  const startYear = Math.floor(dates.at(-1));
+  });
+  dates.push(year + (today.getMonth()+1)/12);
+  const startYear = Math.floor(dates[0]);
   const step = 48;
   const clock = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
@@ -67,15 +68,17 @@ function journey() {
   setInterval(tick, 30000);
 
   // The ruler and year index share the chapters' boundaries.
-  marks.forEach((a,i) => a.style.height = (dates[i] - dates[i+1]) * step + 'px');
+  marks.forEach((a,i) => a.style.height = (dates[i+1] - dates[i]) * step + 'px');
   const calendar = document.querySelector('.calendar');
-  for (let y = year; y >= startYear; y--) {
+  const colors = ['--moss','--blue','--ice','--marker'].map(token => getComputedStyle(root).getPropertyValue(token));
+  for (let y = startYear; y <= year; y++) {
     const label = document.createElement('small');
     label.textContent = y;
-    label.style.top = Math.max(2,(dates[0]-y-.5)*step-5) + 'px';
+    label.style.top = Math.max(2,(y+.5-dates[0])*step-5) + 'px';
     track.append(label);
 
-    const i = chapters.findIndex((section,k) => y+1 > dates[k+1]);
+    // Link a transition year to the role held at the end of that year.
+    const i = chapters.findIndex((section,k) => dates[k+1] >= Math.min(y+1,dates.at(-1)));
     const link = document.createElement('a');
     link.style.setProperty('--i', y - startYear);
     link.href = marks[i].hash;
@@ -84,16 +87,15 @@ function journey() {
     grid.width = 60;
     grid.height = 180;
     const ink = grid.getContext('2d');
-    const colors = ['--marker','--ice','--blue','--moss'].map(token => getComputedStyle(root).getPropertyValue(token));
     for (let m=0; m<12; m++) {
-      if (y === year && m > today.getMonth()) break;
-      const role = chapters.findIndex((section,k) => y + m/12 >= dates[k+1]);
-      if (role < 0) continue;
+      const month = y + m/12;
+      if (month < dates[0] || month >= dates.at(-1)) continue;
+      const role = chapters.findIndex((section,k) => month < dates[k+1]);
       ink.fillStyle = colors[role];
       ink.fillRect(m%2 * 30, Math.floor(m/2)*30, 27, 27);
     }
     link.append(grid, "'" + String(y).slice(-2));
-    calendar.prepend(link);
+    calendar.append(link);
   }
   calendar.parentElement.parentElement.hidden = false;
 
@@ -169,9 +171,9 @@ function journey() {
     if (index < 0) return;
     const r = rects[index];
     const part = Math.max(0, (mid - r.top) / r.height);
-    const value = dates[index] - part * (dates[index] - dates[index+1]);
-    track.style.transform = 'translateY(' + (value-dates[0])*step + 'px)';
-    pin.textContent = value === dates[0] ? 'Now' : Math.floor(value);
+    const value = dates[index] + part * (dates[index+1] - dates[index]);
+    track.style.transform = 'translateY(' + (dates[0]-value)*step + 'px)';
+    pin.textContent = value >= year + today.getMonth()/12 ? 'Now' : Math.floor(value);
     marks.forEach((mark,i) => {
       if (i === index && r.top <= mid) mark.setAttribute('aria-current','location');
       else mark.removeAttribute('aria-current');
@@ -195,7 +197,8 @@ function journey() {
       ctx.drawImage(image,0,0,1400,788);
     } else {
       const side = image.naturalWidth/2;
-      ctx.drawImage(image,index%2*side,Math.floor(index/2)*side,side,side,26,26,w-52,h-52);
+      const tile = Number(canvas.dataset.print);
+      ctx.drawImage(image,tile%2*side,Math.floor(tile/2)*side,side,side,26,26,w-52,h-52);
     }
     const pixels = ctx.getImageData(0,0,w,h).data;
     const dots = [];

@@ -23,7 +23,7 @@ Geist Pixel Square for the wordmark, name and section headings, Geist for prose 
 
 ## Layout And Rhythm
 
-Use a centered 1120px spread and keep space clear at the right for the timeline. Use a single column and compact menu on small screens. Put the unframed, halftone portrait above the name on mobile. Keep the page readable without scripting. The four chapters run newest first and the archive keeps full titles, dates, sources and video thumbnails.
+Use a centered 1120px spread and keep space clear at the right for the timeline. Use a single column and compact menu on small screens. Put the unframed, halftone portrait above the name on mobile. Keep the page readable without scripting. Introduce Arjun's work today, then follow the four chapters from Cornell to ResiDesk. Keep the ruler and calendar in that order. The archive keeps full titles, dates, sources and video thumbnails.
 
 ## Motion
 
